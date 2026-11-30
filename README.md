@@ -40,17 +40,18 @@ No `host_permissions`. The extension sends nothing anywhere.
 
 ## Tests
 
-Run on a copy installed from the ZIP of this repo, after removing my development copy, on <!-- TODO: date -->.
+Run on Nov 29, 2026, on a copy installed from this repo's ZIP (Code > Download ZIP > Load unpacked), after removing my development copy.
 
-| # | Test (from PROPOSAL.md) | What happened |
-|---|---|---|
-| 1 | Empty: install, open popup, open a product page | <!-- TODO --> |
-| 2 | In use: budget 100, open a product, click I bought this | <!-- TODO --> |
-| 3 | Over budget: product costs more than what is left | <!-- TODO --> |
-| 4 | Cannot run: chrome://extensions, amazon.com home, cart | <!-- TODO --> |
-| 5 | Invalid budget: `abc`, empty, `0`, `-5`, then `80` | <!-- TODO --> |
-| 6 | No price: an unavailable product | <!-- TODO --> |
-| 7 | Remove a purchase | <!-- TODO --> |
+| # | Test (from PROPOSAL.md) | What I did | What happened |
+|---|---|---|---|
+| 1 | Empty | Installed from the ZIP, opened the popup, then opened an Amazon product page. | Pass. Popup said "Set a weekly budget to start." The panel said "Set your weekly budget in the extension popup." |
+| 2 | In use | Set the budget to 100, opened a $17.59 product, clicked I bought this. | Pass. Panel showed Price $17.59 · Left this week $100.00 · After this $82.41. The button changed to "Added" and the popup listed the item with Spent $17.59. |
+| 3 | Over budget | Opened a product that costs more than what was left. | Pass. "After this" turned red and showed the right "Over budget by" amount. |
+| 4 | Cannot run | Opened chrome://extensions, the amazon.com home page and the cart, and opened the popup on each. | Pass. No panel on any of them; the popup still worked. |
+| 5 | Invalid budget | Typed `abc`, left it empty, typed `0` and `-5`, then `80`. | Pass. Each invalid value showed "Enter a budget greater than $0." and kept the old budget; `80` saved. |
+| 6 | No price on the page | Looked for an unavailable product. | Not run. I could not find a product page without a price tonight. The code shows "Couldn't find a price on this page." with no button when none of the price elements is found; I still need to see it on a real page. |
+| 7 | Remove | Removed the purchase from test 2 in the popup. | Pass. Spent went back to $0.00 and the panel on the open product page updated. |
+| 8 | Clothing page, pick a size or color | Opened a Helly Hansen jacket and switched color and size. | Failed at first: the panel disappeared after picking a size. Fixed in [db77247](https://github.com/SamYe-git/amazon-budget-meter/commit/db77247); after the fix the panel stays and shows the new price. |
 
 ## User test
 
