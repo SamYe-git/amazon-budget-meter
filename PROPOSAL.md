@@ -8,7 +8,7 @@ I wish my browser would show how much of my weekly shopping budget I have left, 
 
 Me. I shop online a lot, and each order feels small, so I never know how much I have spent this week until I check my bank app days later. Amazon shows me the price of one thing, never the total. I want the total, and what is left of my budget, right next to the Buy button, before I click it.
 
-The person who will test it: <!-- TODO: name of the classmate / roommate who will try it -->
+The person who will test it is myself and my friends
 
 ## Where it runs
 
@@ -62,4 +62,4 @@ There is no model, so there is no loading, error, long-answer or no-key state.
 - How to find the price on an Amazon page reliably, since Amazon pages are built differently for different products and may change.
 - How to work out "Monday of this week" in JavaScript, and what happens around midnight.
 - How the panel should look so it fits next to Amazon's price without breaking the page.
-- <!-- TODO: one more thing in your own words -->
+- when should it pop up. 
