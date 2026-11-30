@@ -1,0 +1,65 @@
+body {
+  width: 280px;
+  margin: 0;
+  padding: 12px;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  color: #111;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.error {
+  margin: 6px 0 0;
+  color: #c40000;
+}
+
+#spent {
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+#purchases {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#purchases li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border-top: 1px solid #ddd;
+}
+
+.purchase-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -3,6 +3,10 @@
   "name": "Amazon Budget Meter",
   "version": "0.1.0",
   "description": "Shows how much of your weekly shopping budget is left on Amazon product pages.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html"
+  },
   "content_scripts": [
     {
       "matches": [

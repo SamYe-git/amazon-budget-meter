@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Amazon Budget Meter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Budget Meter</h1>
+
+  <p id="empty-message">Set a weekly budget to start.</p>
+
+  <form id="budget-form">
+    <label for="budget-input">Weekly budget ($)</label>
+    <div class="row">
+      <input id="budget-input" type="text" inputmode="decimal" autocomplete="off">
+      <button type="submit">Save</button>
+    </div>
+    <p id="budget-error" class="error" hidden>Enter a budget greater than $0.</p>
+  </form>
+
+  <section id="summary" hidden>
+    <p id="spent"></p>
+    <ul id="purchases"></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
