@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazon Budget Meter</title>
+  <style>
+    body {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #fff;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 32px;
+    }
+    .tagline {
+      margin: 0 0 32px;
+      color: #555;
+    }
+    h2 {
+      margin: 32px 0 8px;
+      font-size: 20px;
+    }
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #f2f2f2;
+      font-size: 15px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .example {
+      padding: 10px 14px;
+      border: 1px solid #d5d9d9;
+      border-radius: 8px;
+      background: #f7fafa;
+    }
+    .over {
+      color: #c40000;
+      font-weight: bold;
+    }
+    a {
+      color: #0a58ca;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e5e5;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Amazon Budget Meter</h1>
+  <p class="tagline">A Chrome extension that shows how much of your weekly shopping budget is left, and what an item would leave you with, right on the Amazon product page.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>In the popup, you set a <strong>weekly budget</strong> and see what you have <strong>spent this week</strong>, with a list of this week's purchases you can remove.</li>
+    <li>On an Amazon product page, a small panel beside the price shows the price, what is <strong>left this week</strong>, and what would be left <strong>after buying this</strong>.</li>
+    <li>Click <strong>I bought this</strong> to add the item to this week's spending. A new week starts every Monday.</li>
+  </ul>
+  <p class="example">Price $24.99 · Left this week $75.01 · After this $50.02</p>
+  <p class="example"><span>Price $89.99 · Left this week $75.01 · </span><span class="over">After this -$14.98 · Over budget by $14.98</span></p>
+
+  <h2>Pages it runs on</h2>
+  <p>Only Amazon product pages:</p>
+  <ul>
+    <li><code>https://www.amazon.com/*/dp/*</code></li>
+    <li><code>https://www.amazon.com/dp/*</code></li>
+    <li><code>https://www.amazon.com/gp/product/*</code></li>
+  </ul>
+  <p>It does not run on cart, checkout, account or order pages, or on any other site. Its only permission is <code>storage</code>, which keeps your budget and purchases on your own computer. It sends nothing anywhere.</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li>On the <a href="https://github.com/SamYe-git/amazon-budget-meter">GitHub repo</a>, click <strong>Code</strong>, then <strong>Download ZIP</strong>.</li>
+    <li>Unzip the file.</li>
+    <li>Open <code>chrome://extensions</code> in Chrome.</li>
+    <li>Turn on <strong>Developer mode</strong> (top right).</li>
+    <li>Click <strong>Load unpacked</strong> and pick the unzipped folder that holds <code>manifest.json</code>.</li>
+    <li>Pin Amazon Budget Meter from the puzzle-piece icon, click it, and set a weekly budget.</li>
+  </ol>
+
+  <footer>
+    Source code: <a href="https://github.com/SamYe-git/amazon-budget-meter">github.com/SamYe-git/amazon-budget-meter</a>
+  </footer>
+</body>
+</html>
