@@ -8,7 +8,7 @@ I wish my browser would show how much of my weekly shopping budget I have left, 
 
 Me. I shop online a lot, and each order feels small, so I never know how much I have spent this week until I check my bank app days later. Amazon shows me the price of one thing, never the total. I want the total, and what is left of my budget, right next to the Buy button, before I click it.
 
-The person who will test it is Sam Ye
+The person who will test it is Selene Zhou
 
 ## Where it runs
 
