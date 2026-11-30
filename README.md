@@ -2,7 +2,7 @@
 
 I wish my browser would show how much of my weekly shopping budget I have left, and what this item would leave me with, when I am on an Amazon product page.
 
-Built for: me (Sam), and tested by <!-- TODO: name -->.
+Built for: me (Sam), and tested by Selene Zhou.
 
 **Live page:** https://samye-git.github.io/amazon-budget-meter/
 
@@ -55,13 +55,15 @@ Run on Nov 29, 2026, on a copy installed from this repo's ZIP (Code > Download Z
 
 ## User test
 
-- **Who:** <!-- TODO: name, and who they are -->
-- **What they tried:** <!-- TODO -->
-- **Where they got stuck:** <!-- TODO -->
-- **What I changed:** <!-- TODO --> — [commit](<!-- TODO: link to the commit -->)
+- **Who:** Selene Zhou, a friend who shops on Amazon.
+- **What they tried:** She installed the extension from this repo by following the install steps, set a weekly budget in the popup, opened an Amazon product page, and looked for what the extension added to the page. I watched and did not help.
+- **Where they got stuck:** She could not find the panel at first. It looked like part of Amazon's own page, so it blended in next to the price and she had to search for it.
+- **What I changed:** I made the panel stand out: a "Budget Meter" label, a colored left border (green, red when over budget), a light background, larger "After this" text and more padding. [afdbc57](https://github.com/SamYe-git/amazon-budget-meter/commit/afdbc57)
 
 ## The required question
 
 **Pick one piece of AI output you did not accept as-is. What did it give you, what did you change, and how did you know it needed changing?**
 
-<!-- TODO: the specific thing Claude Code gave you (e.g. matches on all of amazon.com / innerHTML for the title / a price selector that missed some pages), what you changed, how you knew (AGENTS.md rule, a test that failed, the manifest check), and link the commit. If it was right the first time, say how you verified it and link that commit. -->
+The first version of the panel that my agent wrote only worked on simple product pages. It put the panel right after the first price block it found and read the price once when the page loaded. When I tested it on a clothing page (a Helly Hansen jacket), the panel did not show up, and after a refresh it showed up but disappeared as soon as I picked a size or color.
+
+I knew it needed changing because my own test on a real page failed, not because of an error message. I found that Amazon has several price blocks with the same id, some of them hidden, and that it replaces the price block when you pick a variant, which removed our panel with it. I asked the agent to use the first visible price block and to put the panel back (with the new price) when Amazon redraws that part of the page, and I added the rule that it must ignore changes inside our own panel so it cannot loop forever. After the fix the panel stays when I switch color and size. Commit: [db77247](https://github.com/SamYe-git/amazon-budget-meter/commit/db77247)
