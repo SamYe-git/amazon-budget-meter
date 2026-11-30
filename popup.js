@@ -6,17 +6,6 @@ const summary = document.getElementById("summary");
 const spentText = document.getElementById("spent");
 const purchaseList = document.getElementById("purchases");
 
-function formatMoney(amount) {
-  return "$" + amount.toFixed(2);
-}
-
-// Monday 00:00 local time of the current week, as a timestamp in milliseconds.
-function startOfWeek() {
-  const now = new Date();
-  const daysSinceMonday = (now.getDay() + 6) % 7; // getDay(): Sunday = 0, Monday = 1
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysSinceMonday).getTime();
-}
-
 async function render() {
   const { budget, purchases = [] } = await chrome.storage.local.get(["budget", "purchases"]);
 

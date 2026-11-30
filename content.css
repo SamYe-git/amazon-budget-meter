@@ -1,0 +1,39 @@
+/* Every class starts with "abm-" (Amazon Budget Meter) so it never clashes with Amazon's. */
+
+.abm-panel {
+  box-sizing: border-box;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+  background: #f7fafa;
+  color: #0f1111;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.abm-line {
+  margin: 0;
+}
+
+.abm-over {
+  color: #c40000;
+  font-weight: bold;
+}
+
+.abm-button {
+  margin-top: 6px;
+  padding: 4px 12px;
+  border: 1px solid #888c8c;
+  border-radius: 6px;
+  background: #fff;
+  color: #0f1111;
+  font: inherit;
+  cursor: pointer;
+}
+
+.abm-button:disabled {
+  cursor: default;
+  opacity: 0.7;
+}

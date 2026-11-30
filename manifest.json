@@ -14,7 +14,8 @@
         "https://www.amazon.com/dp/*",
         "https://www.amazon.com/gp/product/*"
       ],
-      "js": ["content.js"]
+      "js": ["shared.js", "content.js"],
+      "css": ["content.css"]
     }
   ]
 }
