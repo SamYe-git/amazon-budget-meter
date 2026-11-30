@@ -3,18 +3,36 @@
 .abm-panel {
   box-sizing: border-box;
   margin: 8px 0;
-  padding: 8px 10px;
-  border: 1px solid #d5d9d9;
+  padding: 10px 14px;
+  border: 1px solid #b7dfc4;
+  border-left: 6px solid #1e8e3e;
   border-radius: 8px;
-  background: #f7fafa;
+  background: #eaf7ee;
   color: #0f1111;
   font-family: Arial, sans-serif;
   font-size: 14px;
   line-height: 1.4;
 }
 
+/* Over budget: the left border turns red. */
+.abm-panel.abm-panel-over {
+  border-left-color: #c40000;
+}
+
+.abm-label {
+  margin: 0 0 4px;
+  color: #1e6b34;
+  font-size: 13px;
+  font-weight: bold;
+}
+
 .abm-line {
   margin: 0;
+}
+
+.abm-after {
+  font-size: 16px;
+  font-weight: bold;
 }
 
 .abm-over {
@@ -23,7 +41,7 @@
 }
 
 .abm-button {
-  margin-top: 6px;
+  margin-top: 8px;
   padding: 4px 12px;
   border: 1px solid #888c8c;
   border-radius: 6px;

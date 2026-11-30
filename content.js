@@ -93,9 +93,13 @@ async function addPurchase(button) {
 
 async function render() {
   const { budget, purchases = [] } = await chrome.storage.local.get(["budget", "purchases"]);
+  const label = document.createElement("p");
+  label.className = "abm-label";
+  label.textContent = "Budget Meter";
   const line = document.createElement("p");
   line.className = "abm-line";
-  panel.replaceChildren(line);
+  panel.replaceChildren(label, line);
+  panel.classList.remove("abm-panel-over");
 
   if (typeof budget !== "number") {
     line.textContent = "Set your weekly budget in the extension popup.";
@@ -121,13 +125,14 @@ async function render() {
     " · "
   );
   if (afterThis < 0) {
+    panel.classList.add("abm-panel-over");
     line.append(
-      makeSpan("After this " + formatMoney(afterThis), "abm-over"),
+      makeSpan("After this " + formatMoney(afterThis), "abm-after abm-over"),
       " · ",
       makeSpan("Over budget by " + formatMoney(-afterThis), "abm-over")
     );
   } else {
-    line.append(makeSpan("After this " + formatMoney(afterThis)));
+    line.append(makeSpan("After this " + formatMoney(afterThis), "abm-after"));
   }
 
   const button = document.createElement("button");
