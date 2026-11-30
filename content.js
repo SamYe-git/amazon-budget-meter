@@ -20,9 +20,20 @@ function parsePrice(text) {
   return Number.isFinite(number) && number > 0 ? number : null;
 }
 
+// Amazon can have several elements with the same id, some of them hidden.
+// Returns the first one that is actually shown on the page (offsetParent is null when hidden).
+function firstVisible(selector) {
+  for (const element of document.querySelectorAll(selector)) {
+    if (element.offsetParent !== null) {
+      return element;
+    }
+  }
+  return null;
+}
+
 function findPrice() {
   for (const selector of PRICE_SELECTORS) {
-    const element = document.querySelector(selector);
+    const element = firstVisible(selector);
     if (element) {
       const price = parsePrice(element.textContent);
       if (price !== null) {
@@ -53,25 +64,30 @@ function makeSpan(text, className) {
   return span;
 }
 
-const price = findPrice();
-const title = findTitle();
+let price = findPrice();
 let added = false;
 
 const panel = document.createElement("div");
 panel.className = "abm-panel";
-const anchor = PANEL_ANCHORS.map((selector) => document.querySelector(selector)).find(Boolean);
-if (anchor) {
-  anchor.after(panel);
-} else {
-  document.body.prepend(panel);
+
+function placePanel() {
+  const anchor = PANEL_ANCHORS.map(firstVisible).find(Boolean);
+  if (anchor) {
+    anchor.after(panel);
+  } else {
+    document.body.prepend(panel);
+  }
 }
+
+placePanel();
 
 async function addPurchase(button) {
   added = true;
   button.textContent = "Added";
   button.disabled = true;
   const { purchases = [] } = await chrome.storage.local.get("purchases");
-  purchases.push({ title, price, date: Date.now() });
+  // Read the title at click time, since picking a size or color can change it.
+  purchases.push({ title: findTitle(), price, date: Date.now() });
   await chrome.storage.local.set({ purchases });
 }
 
@@ -129,5 +145,31 @@ chrome.storage.onChanged.addListener((changes, area) => {
     render();
   }
 });
+
+// Amazon swaps out the price block when you pick a size or color, which can remove our panel
+// or change the price. Watch the page and redraw only when one of those happens.
+const observer = new MutationObserver((mutations) => {
+  // Changes inside our own panel (made by render) are ignored, so this cannot loop.
+  if (mutations.every((mutation) => panel.contains(mutation.target))) {
+    return;
+  }
+
+  const newPrice = findPrice();
+  const panelGone = !panel.isConnected;
+  const priceChanged = newPrice !== price;
+  if (!panelGone && !priceChanged) {
+    return;
+  }
+
+  if (priceChanged) {
+    price = newPrice;
+    added = false; // A different size or color is a different item.
+  }
+  if (panelGone) {
+    placePanel();
+  }
+  render();
+});
+observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 
 render();
