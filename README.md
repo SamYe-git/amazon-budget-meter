@@ -1,6 +1,8 @@
-# Amazon Budget Meter
+# Budget Meter
 
-I wish my browser would show how much of my weekly shopping budget I have left, and what this item would leave me with, when I am on an Amazon product page.
+I wish my browser would show how much of my weekly shopping budget I have left, and what this item would leave me with, when I am on a product page of any online store.
+
+It started as Amazon Budget Meter (Amazon only) and now works on any store that publishes its product price; the repo keeps its old name.
 
 Built for: me (Sam), and tested by Selene Zhou.
 
@@ -9,18 +11,17 @@ Built for: me (Sam), and tested by Selene Zhou.
 ## What it does
 
 - Popup: set a **weekly budget**, see **spent this week**, and a list of this week's purchases you can remove.
-- On an Amazon product page, a panel beside the price shows the price, what is **left this week**, and what would be left **after buying this** (red if over budget).
+- On a product page, a panel shows the price, what is **left this week**, and what would be left **after buying this** (red if over budget). On Amazon it sits beside the price; on other stores it floats in the bottom-right corner, and only appears when a price is found.
 - **I bought this** adds the item to this week's spending. A new week starts every Monday.
 
 ## Pages it runs on, and why
 
-| `matches` | Why |
-|---|---|
-| `https://www.amazon.com/*/dp/*` | Amazon product pages, where I decide to buy and the price is shown. |
-| `https://www.amazon.com/dp/*` | Short form of the same product pages. |
-| `https://www.amazon.com/gp/product/*` | Older form of the same product pages. |
+| Setting | Value | Why |
+|---|---|---|
+| `matches` | `<all_urls>` | Any store can have a product page. On each page it only looks for a product price, and shows nothing if there is none. |
+| `exclude_matches` | cart, checkout, account and order pages (`*://*/cart*`, `*://*/*/checkout*`, `*://*/gp/buy/*` and the rest in `manifest.json`) | The script is not loaded there at all, so it never reads my address, payment details or order history. |
 
-It does not run on cart, checkout, account or order pages, so it never reads my address or payment details, and it does not run on any other site.
+It finds the price from the page's product data (JSON-LD `offers.price`), then from price meta tags, then from Amazon's own price element. Only dollar prices are used.
 
 ## Permissions, and why
 
@@ -28,7 +29,7 @@ It does not run on cart, checkout, account or order pages, so it never reads my 
 |---|---|
 | `storage` | Remembers my weekly budget and this week's purchases (title, price, date), only on my computer. |
 
-No `host_permissions`. The extension sends nothing anywhere.
+No `host_permissions`. Because the panel can appear on any site, Chrome warns at install that it can "read and change all your data on all websites". The extension still sends nothing anywhere.
 
 ## Install
 
@@ -36,11 +37,11 @@ No `host_permissions`. The extension sends nothing anywhere.
 2. Open `chrome://extensions`.
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and pick the unzipped folder that holds `manifest.json`.
-5. Pin Amazon Budget Meter from the puzzle-piece icon, click it, and set a weekly budget.
+5. Pin Budget Meter from the puzzle-piece icon, click it, and set a weekly budget.
 
 ## Tests
 
-Run on Nov 29, 2026, on a copy installed from this repo's ZIP (Code > Download ZIP > Load unpacked), after removing my development copy.
+Tests 1–8 were run on Nov 29, 2026, on the Amazon-only version (0.1.0), on a copy installed from this repo's ZIP (Code > Download ZIP > Load unpacked), after removing my development copy. Tests 9–11 (another store, Allbirds) are in PROPOSAL.md and have not been run yet.
 
 | # | Test (from PROPOSAL.md) | What I did | What happened |
 |---|---|---|---|

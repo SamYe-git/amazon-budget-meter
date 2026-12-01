@@ -1,4 +1,4 @@
-# Proposal: Amazon Budget Meter
+# Proposal: Budget Meter
 
 ## What I am building
 
@@ -72,6 +72,7 @@ Permissions: only `storage`, to remember my budget and what I bought this week. 
 | **Invalid input: budget** | A budget that is empty, not a number, 0 or negative is refused with red text "Enter a budget greater than $0." The old budget stays saved. | 5. Type `abc`, Save → error, budget unchanged. Same for empty, `0` and `-5`. Type `80` → error gone, saved. |
 | **Invalid input: no price on the page** | On an Amazon product page with no price the code can read (unavailable item, "See all buying options"), the panel says "Couldn't find a price on this page." and has no "I bought this" button, so nothing wrong gets added. On any other site there is no panel at all. | 6. Open a product that is currently unavailable → that message, no button. |
 | **Remove / new week** | Removing a purchase lowers "spent" right away. Purchases dated before this Monday are not counted or listed. | 7. Remove the purchase from test 2 → spent goes back to $0 and the panel's "left" goes back to $100 after refresh. |
+| **In use on another store** (Allbirds, allbirds.com) | A floating panel in the bottom-right corner, with the same "Budget Meter" label, line and "I bought this" button as on Amazon. On Amazon the panel stays beside the price, not floating. | 9. Budget 100. Open an Allbirds product page (e.g. allbirds.com/products/mens-tree-runners) → floating panel bottom-right; its price equals the price shown on the page; left and after-this are right. Click I bought this → "Added", and the popup lists the product's name (not the whole tab title) with that price. 10. Open allbirds.com home and allbirds.com/cart → no panel. 11. Open an Amazon product page → panel is beside the price as before, not floating. |
 
 There is no model, so there is no loading, error, long-answer or no-key state.
 

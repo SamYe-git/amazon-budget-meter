@@ -1,18 +1,29 @@
 {
   "manifest_version": 3,
-  "name": "Amazon Budget Meter",
-  "version": "0.1.0",
-  "description": "Shows how much of your weekly shopping budget is left on Amazon product pages.",
+  "name": "Budget Meter",
+  "version": "0.2.0",
+  "description": "Shows how much of your weekly shopping budget is left on product pages of any online store.",
   "permissions": ["storage"],
   "action": {
     "default_popup": "popup.html"
   },
   "content_scripts": [
     {
-      "matches": [
-        "https://www.amazon.com/*/dp/*",
-        "https://www.amazon.com/dp/*",
-        "https://www.amazon.com/gp/product/*"
+      "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "*://*/cart*",
+        "*://*/*/cart*",
+        "*://*/checkout*",
+        "*://*/*/checkout*",
+        "*://*/account*",
+        "*://*/*/account*",
+        "*://*/orders*",
+        "*://*/*/orders*",
+        "*://*/*order-history*",
+        "*://*/*your-orders*",
+        "*://*/*your-account*",
+        "*://*/gp/buy/*",
+        "*://*/gp/css/*"
       ],
       "js": ["shared.js", "content.js"],
       "css": ["content.css"]

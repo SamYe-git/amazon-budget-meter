@@ -1,4 +1,4 @@
-/* Every class starts with "abm-" (Amazon Budget Meter) so it never clashes with Amazon's. */
+/* Every class starts with "abm-" (from its first name, Amazon Budget Meter) so it never clashes with the store's own. */
 
 .abm-panel {
   box-sizing: border-box;
@@ -12,6 +12,17 @@
   font-family: Arial, sans-serif;
   font-size: 14px;
   line-height: 1.4;
+}
+
+/* On stores other than Amazon: floats in the bottom-right corner, above the page. */
+.abm-panel.abm-floating {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  max-width: 320px;
+  margin: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
 /* Over budget: the left border turns red. */

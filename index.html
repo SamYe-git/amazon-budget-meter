@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Amazon Budget Meter</title>
+  <title>Budget Meter</title>
   <style>
     body {
       max-width: 680px;
@@ -58,26 +58,22 @@
   </style>
 </head>
 <body>
-  <h1>Amazon Budget Meter</h1>
-  <p class="tagline">A Chrome extension that shows how much of your weekly shopping budget is left, and what an item would leave you with, right on the Amazon product page.</p>
+  <h1>Budget Meter</h1>
+  <p class="tagline">A Chrome extension that shows how much of your weekly shopping budget is left, and what an item would leave you with, right on the product page of any online store.</p>
 
   <h2>What it does</h2>
   <ul>
     <li>In the popup, you set a <strong>weekly budget</strong> and see what you have <strong>spent this week</strong>, with a list of this week's purchases you can remove.</li>
-    <li>On an Amazon product page, a small panel beside the price shows the price, what is <strong>left this week</strong>, and what would be left <strong>after buying this</strong>.</li>
+    <li>On a product page, a small panel shows the price, what is <strong>left this week</strong>, and what would be left <strong>after buying this</strong>. On Amazon it sits beside the price; on other stores it floats in the bottom-right corner, and only when a price is found.</li>
     <li>Click <strong>I bought this</strong> to add the item to this week's spending. A new week starts every Monday.</li>
   </ul>
   <p class="example">Price $24.99 · Left this week $75.01 · After this $50.02</p>
   <p class="example"><span>Price $89.99 · Left this week $75.01 · </span><span class="over">After this -$14.98 · Over budget by $14.98</span></p>
 
   <h2>Pages it runs on</h2>
-  <p>Only Amazon product pages:</p>
-  <ul>
-    <li><code>https://www.amazon.com/*/dp/*</code></li>
-    <li><code>https://www.amazon.com/dp/*</code></li>
-    <li><code>https://www.amazon.com/gp/product/*</code></li>
-  </ul>
-  <p>It does not run on cart, checkout, account or order pages, or on any other site. Its only permission is <code>storage</code>, which keeps your budget and purchases on your own computer. It sends nothing anywhere.</p>
+  <p>Any site (<code>&lt;all_urls&gt;</code>), because any store can have a product page. On each page it only looks for a product price, and shows nothing if there is none.</p>
+  <p>It is never loaded on cart, checkout, account or order pages, so it never reads your address, payment details or order history. Its only permission is <code>storage</code>, which keeps your budget and purchases on your own computer. It sends nothing anywhere.</p>
+  <p>Because it can run on any site, Chrome warns at install that it can “read and change all your data on all websites”.</p>
 
   <h2>Install</h2>
   <ol>
@@ -86,7 +82,7 @@
     <li>Open <code>chrome://extensions</code> in Chrome.</li>
     <li>Turn on <strong>Developer mode</strong> (top right).</li>
     <li>Click <strong>Load unpacked</strong> and pick the unzipped folder that holds <code>manifest.json</code>.</li>
-    <li>Pin Amazon Budget Meter from the puzzle-piece icon, click it, and set a weekly budget.</li>
+    <li>Pin Budget Meter from the puzzle-piece icon, click it, and set a weekly budget.</li>
   </ol>
 
   <footer>

@@ -1,3 +1,8 @@
+// Amazon product pages keep the panel beside the price (and show "no price" there).
+// Every other page gets a floating panel, and only when a price is found.
+const onAmazonProduct =
+  location.hostname === "www.amazon.com" && /\/(dp|gp\/product)\//.test(location.pathname);
+
 // Places Amazon commonly shows the main product price, tried in order.
 const PRICE_SELECTORS = [
   "#corePrice_feature_div .a-price .a-offscreen",
@@ -5,7 +10,14 @@ const PRICE_SELECTORS = [
   "#priceblock_ourprice"
 ];
 
-// Where to put the panel: just after the price block, or after the title if there is no price.
+// Price meta tags many stores add for link previews and search engines.
+const PRICE_META = [
+  'meta[property="product:price:amount"]',
+  'meta[property="og:price:amount"]',
+  'meta[itemprop="price"]'
+];
+
+// Where to put the panel on Amazon: just after the price block, or after the title if there is no price.
 const PANEL_ANCHORS = [
   "#corePriceDisplay_desktop_feature_div",
   "#corePrice_feature_div",
@@ -16,8 +28,13 @@ const PANEL_ANCHORS = [
 
 // Turns text like "$1,299.99" into 1299.99, or null if it is not a price.
 function parsePrice(text) {
-  const number = parseFloat(text.replace(/[^0-9.]/g, ""));
+  const number = parseFloat(String(text).replace(/[^0-9.]/g, ""));
   return Number.isFinite(number) && number > 0 ? number : null;
+}
+
+// Only dollar prices are used. No currency given counts as dollars.
+function isDollars(currency) {
+  return !currency || String(currency).toUpperCase() === "USD";
 }
 
 // Amazon can have several elements with the same id, some of them hidden.
@@ -31,7 +48,75 @@ function firstVisible(selector) {
   return null;
 }
 
-function findPrice() {
+// Looks through JSON-LD data (an object, a list, or an "@graph" list) for a Product.
+function findProductIn(data) {
+  if (Array.isArray(data)) {
+    for (const item of data) {
+      const product = findProductIn(item);
+      if (product) {
+        return product;
+      }
+    }
+    return null;
+  }
+  if (data && typeof data === "object") {
+    if ([].concat(data["@type"]).includes("Product")) {
+      return data;
+    }
+    return findProductIn(data["@graph"]);
+  }
+  return null;
+}
+
+// The first Product the page describes in <script type="application/ld+json">, or null.
+function findJsonLdProduct() {
+  for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
+    try {
+      const product = findProductIn(JSON.parse(script.textContent));
+      if (product) {
+        return product;
+      }
+    } catch {
+      // Broken JSON on the page: skip this script.
+    }
+  }
+  return null;
+}
+
+function findJsonLdPrice() {
+  const product = findJsonLdProduct();
+  if (!product) {
+    return null;
+  }
+  for (const offer of [].concat(product.offers || [])) {
+    if (offer && offer.price !== undefined && isDollars(offer.priceCurrency)) {
+      const price = parsePrice(offer.price);
+      if (price !== null) {
+        return price;
+      }
+    }
+  }
+  return null;
+}
+
+function findMetaPrice() {
+  const currency = document.querySelector('meta[property="product:price:currency"], meta[property="og:price:currency"]');
+  if (currency && !isDollars(currency.content)) {
+    return null;
+  }
+  for (const selector of PRICE_META) {
+    const element = document.querySelector(selector);
+    if (element) {
+      const price = parsePrice(element.getAttribute("content") || element.textContent);
+      if (price !== null) {
+        return price;
+      }
+    }
+  }
+  return null;
+}
+
+function findAmazonPrice() {
   for (const selector of PRICE_SELECTORS) {
     const element = firstVisible(selector);
     if (element) {
@@ -44,10 +129,25 @@ function findPrice() {
   return null;
 }
 
+// JSON-LD first, then meta tags, then Amazon's price elements.
+function findPrice() {
+  const price = findJsonLdPrice();
+  if (price !== null) {
+    return price;
+  }
+  const metaPrice = findMetaPrice();
+  return metaPrice !== null ? metaPrice : findAmazonPrice();
+}
+
 function findTitle() {
   const element = document.getElementById("productTitle");
-  const title = element ? element.textContent.trim() : "";
-  return title || document.title;
+  const amazonTitle = element ? element.textContent.trim() : "";
+  if (amazonTitle) {
+    return amazonTitle;
+  }
+  const product = findJsonLdProduct();
+  const name = product && typeof product.name === "string" ? product.name.trim() : "";
+  return name || document.title;
 }
 
 // Rounds to whole cents so 100 - 24.99 is exactly 75.01, not 75.00999999.
@@ -70,12 +170,20 @@ let added = false;
 const panel = document.createElement("div");
 panel.className = "abm-panel";
 
+// On Amazon: beside the price. Elsewhere: floating in the corner, only while there is a price.
 function placePanel() {
-  const anchor = PANEL_ANCHORS.map(firstVisible).find(Boolean);
-  if (anchor) {
-    anchor.after(panel);
+  if (onAmazonProduct) {
+    const anchor = PANEL_ANCHORS.map(firstVisible).find(Boolean);
+    if (anchor) {
+      anchor.after(panel);
+    } else {
+      document.body.prepend(panel);
+    }
+  } else if (price !== null) {
+    panel.classList.add("abm-floating");
+    document.body.append(panel);
   } else {
-    document.body.prepend(panel);
+    panel.remove();
   }
 }
 
@@ -152,7 +260,8 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 
 // Amazon swaps out the price block when you pick a size or color, which can remove our panel
-// or change the price. Watch the page and redraw only when one of those happens.
+// or change the price, and other stores may add their price after the page loads.
+// Watch the page and redraw only when the price changes or the panel is missing or not wanted.
 const observer = new MutationObserver((mutations) => {
   // Changes inside our own panel (made by render) are ignored, so this cannot loop.
   if (mutations.every((mutation) => panel.contains(mutation.target))) {
@@ -160,19 +269,17 @@ const observer = new MutationObserver((mutations) => {
   }
 
   const newPrice = findPrice();
-  const panelGone = !panel.isConnected;
   const priceChanged = newPrice !== price;
-  if (!panelGone && !priceChanged) {
-    return;
-  }
-
   if (priceChanged) {
     price = newPrice;
     added = false; // A different size or color is a different item.
   }
-  if (panelGone) {
-    placePanel();
+  const wantPanel = onAmazonProduct || price !== null;
+  if (!priceChanged && wantPanel === panel.isConnected) {
+    return;
   }
+
+  placePanel();
   render();
 });
 observer.observe(document.body, { childList: true, subtree: true, characterData: true });
