@@ -6,7 +6,7 @@ Rules for any AI agent working in this repo.
 - Use the simplest code that works, and add nothing I did not ask for.
 - Chrome Manifest V3 only. `manifest.json` stays in the repo root. Never use `browser_action`, `background.scripts` or `chrome.tabs.executeScript`.
 - Plain HTML, CSS and JavaScript. No React, no Tailwind, no build step, no libraries, nothing loaded from a CDN.
-- Keep `matches` to the Amazon product-page patterns in PROPOSAL.md. Never run on cart, checkout, account or order pages. The only permission is `storage`. Do not add `tabs`, `activeTab`, `host_permissions`, `<all_urls>` or any other permission without asking me first and explaining why.
+- Content script `matches` is `<all_urls>`, as PROPOSAL.md describes. Keep the cart, checkout, account and order `exclude_matches` from PROPOSAL.md, and never run on those pages. The only permission is `storage`. Do not add `tabs`, `activeTab`, `host_permissions` or any other permission without asking me first and explaining why.
 - Never use `innerHTML`. Build elements with `createElement` and set text with `textContent`, including the product title and price read from the page.
 - Money: store prices as numbers, show them with two decimals and a `$`.
 - If any `fetch` is ever added, wrap it in `try/catch` and check `response.ok`.
